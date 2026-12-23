@@ -70,9 +70,11 @@
 - key: 8
   name: consumed_weight_dirty
   type: bool
+  example: true
   description:
-    - "`true` indicates that the material is (or was) being consumed by a device that has not written the final `consumed_weight` back to the tag yet."
-    - "Set to `true` by the device when it starts consuming the material (for example when an FFF printer loads the filament) and cannot guarantee that it will be able to write the updated `consumed_weight` once it stops."
-    - "Cleared when the up-to-date `consumed_weight` is written to the tag (for example after the filament is unloaded). Clearing is done by removing the field; `false` has the same meaning as the field not being present."
-    - "If the field is `true`, `consumed_weight` is likely out of date, and devices SHOULD warn the user that the remaining amount of material might not be accurate."
-    - "**The field not being present (or `false`) does NOT guarantee that `consumed_weight` is accurate.** Not all devices set this field, and the material might have been consumed by a device that does not support it."
+    - "`true` indicates that `consumed_weight` is likely out of date: a device is (or was) consuming the material and has not written the up-to-date `consumed_weight` back to the tag yet."
+    - "A device SHOULD set the field to `true` when it starts consuming the material and cannot guarantee that it will write the updated `consumed_weight` once it stops. For example, an FFF printer sets it when the filament is loaded, an SLA printer when it starts using the resin from the container."
+    - "Any device that writes the up-to-date `consumed_weight` SHALL clear the field, regardless of which device set it. A manual edit of `consumed_weight` by the user SHALL clear the field as well."
+    - "The field is cleared by removing it from the tag. `false` has the same meaning as the field not being present."
+    - "A device that reads the field set to `true` SHOULD warn the user that the remaining amount of material might be inaccurate."
+    - "Note: The field not being present (or `false`) does NOT mean that `consumed_weight` is accurate. Not all devices set the field, and the material might have been consumed by a device that does not support it."
